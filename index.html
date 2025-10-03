@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сюрприз</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 90%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 100px;
+        }
+        #yesBtn {
+            background: #4CAF50;
+            color: white;
+        }
+        #noBtn {
+            background: #f44336;
+            color: white;
+            position: relative;
+        }
+        #message {
+            font-size: 28px;
+            color: #ff0000;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>У меня к тебе вопрос...</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="showMessage()">Да</button>
+            <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">Нет</button>
+        </div>
+        <div id="message">А поганный гей! 😂</div>
+    </div>
+
+    <script>
+        let scaleCount = 0;
+        
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            // Двигаем кнопку "Нет"
+            const container = document.querySelector('.container');
+            const maxX = container.offsetWidth - noBtn.offsetWidth;
+            const maxY = container.offsetHeight - noBtn.offsetHeight;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Увеличиваем кнопку "Да"
+            scaleCount++;
+            if (scaleCount <= 5) {
+                const scale = 1 + (scaleCount * 0.2);
+                yesBtn.style.transform = `scale(${scale})`;
+            }
+        }
+        
+        function showMessage() {
+            document.getElementById('message').style.display = 'block';
+            document.querySelector('.buttons').style.display = 'none';
+            document.querySelector('h1').textContent = 'Я так и знал!';
+        }
+        
+        // Для мобильных устройств
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length > 1) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
